@@ -122,10 +122,14 @@ export function Authenticate({
   }
 
   if (authorities.length && authorityId === null) {
+    const oktaAuthority = authorities.find(
+      (a) => typeof a.name === "string" && a.name.toLowerCase() === "okta",
+    );
     const firstPasswordAuthority = authorities.find(
       (a) => a.__typename === "PasswordAuthority",
     );
-    const authority = firstPasswordAuthority || authorities[0];
+    const authority =
+      oktaAuthority || firstPasswordAuthority || authorities[0];
     setActiveAuthorityId(authority.id, authority.name || undefined);
   }
 
