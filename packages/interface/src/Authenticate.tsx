@@ -122,10 +122,13 @@ export function Authenticate({
   }
 
   if (authorities.length && authorityId === null) {
-    const firstPasswordAuthority = authorities.find(
-      (a) => a.__typename === "PasswordAuthority",
+    // Default to the SAML authority (Okta) when one is available, falling
+    // back to the first authority otherwise. This proxy page is shared by
+    // every app using AuthX, so this sets Okta as the default everywhere.
+    const firstSamlAuthority = authorities.find(
+      (a) => a.__typename === "SamlAuthority",
     );
-    const authority = firstPasswordAuthority || authorities[0];
+    const authority = firstSamlAuthority || authorities[0];
     setActiveAuthorityId(authority.id, authority.name || undefined);
   }
 
