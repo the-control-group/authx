@@ -1,131 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+
 .authx-interface {
-  color: hsl(206, 0%, 80%);
-  font-family: sans-serif;
+  /* PubRec Internal Tools design system tokens (dark theme). */
+  --surface-page: #202235;
+  --surface-raised: #3e3e54;
+  --surface-input: #171823;
+  --text-high: #ffffff;
+  --aqua: #19c2da;
+  --green: #4ecc73;
+  --red: #de4a55;
+  --trend-negative: #ff5252;
+  --border-subtle: #ffffff33;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-sm: 2px;
+  --opacity-disabled: 0.38;
 
   align-items: center;
-  background-color: hsl(206, 2%, 9%);
+  background-color: var(--surface-page);
+  box-sizing: border-box;
+  color: var(--text-high);
   display: flex;
+  font: 400 14px/17px Roboto, "Helvetica Neue", Arial, sans-serif;
   justify-content: center;
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   margin: 0;
+  padding: var(--space-4);
 
   > div {
+    width: 100%;
     max-width: 550px;
   }
 
   h1 {
+    font-size: 32px;
+    line-height: 36px;
+    margin: 0 0 var(--space-6);
     text-align: center;
   }
 
   .tabs {
     display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
   }
 
-  .tabs > div {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+  .tabs > button {
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-high);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    line-height: 14px;
+    padding: 6px 0;
+    text-transform: uppercase;
   }
 
-  .tabs > div.active {
-    background: hsl(206, 7%, 21%);
-    border-radius: 7px 7px 0 0;
+  .tabs > button[aria-current] {
+    border-bottom-color: var(--aqua);
+    color: var(--aqua);
   }
 
-  .tabs > div > button {
-    background-color: hsla(0, 0%, 0%, 0);
-    border: none;
-    color: hsl(206, 0%, 60%);
-    padding: 6px 5px;
-    font-size: 14px;
-    margin: 4px 4px;
-    outline-color: hsl(206, 46%, 37%);
-    transition:
-      background-color 0.25s,
-      color 0.25s;
-  }
-
-  .tabs > div.active > button {
-    color: hsl(206, 0%, 90%);
-  }
-
-  .tabs > div > button:focus {
-    outline-color: hsl(206, 46%, 37%);
-    outline-style: solid;
-    outline-width: 2px;
-    transition: outline-color 0.5s 0.5s;
-    color: hsl(206, 0%, 100%);
-  }
-
-  .tabs > div > button:hover {
-    background: hsla(206, 7%, 21%, 0.25);
-    color: hsl(206, 0%, 100%);
-  }
-
-  .tabs > div > button:active {
-    outline-style: none;
-    outline-color: transparent;
-    background: hsla(206, 7%, 21%, 0.5);
-    transition: background-color 0s;
-    color: hsl(206, 0%, 90%);
-  }
-
-  .tabs > div > div {
-    background-color: hsl(206, 7%, 21%);
-    height: 8px;
-  }
-
-  .tabs > div:first-child > div {
-    border-top-left-radius: 7px;
-  }
-
-  .tabs > div:last-child > div {
-    border-top-right-radius: 7px;
-  }
-
-  .tabs + .panel {
-    border-radius: 0 0 7px 7px;
+  .tabs > button:focus-visible,
+  .panel button:focus-visible,
+  .panel input[type="submit"]:focus-visible,
+  .panel input[type="button"]:focus-visible {
+    outline: 2px solid var(--text-high);
+    outline-offset: 2px;
   }
 
   .panel {
-    background-color: hsl(206, 7%, 21%);
-    border-radius: 7px;
-    padding: 14px;
-    margin: auto;
-  }
-
-  .panel b,
-  .panel strong,
-  .panel em,
-  .panel i {
-    color: white;
+    background-color: var(--surface-raised);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4);
+    position: relative;
   }
 
   .panel p {
-    margin: 7px 14px;
-    font-size: 14px;
-    text-align: center;
-    line-height: 1.4em;
+    margin: var(--space-2) 0;
   }
 
   .panel p + p {
-    margin-top: 14px;
+    margin-top: var(--space-4);
+  }
+
+  .panel button {
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--text-high);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    padding: 4px 8px;
+    position: absolute;
+    right: var(--space-2);
+    top: var(--space-2);
+  }
+
+  .panel button:hover {
+    background: #ffffff14;
+  }
+
+  .panel button:active {
+    background: #ffffff29;
   }
 
   .panel label:not(.span),
   .panel .label {
     display: block;
-    padding: 14px;
+    padding: var(--space-2) 0;
   }
 
   .panel label:not(.span) > span,
   .panel .label > span,
   .panel label:not(.span) > .span,
   .panel .label > .span {
-    padding: 0 7px 7px;
     display: block;
-    font-size: 14px;
+    font-size: 12px;
+    line-height: 14px;
+    padding-bottom: var(--space-1);
   }
 
   .panel label:not(.span) > input,
@@ -135,93 +137,104 @@
 
   .panel input,
   .panel select {
-    font-size: 14px;
-    background-color: hsl(206, 8%, 17%);
-    border: 2px solid hsl(206, 8%, 17%);
-    color: hsl(206, 0%, 80%);
+    background-color: var(--surface-input);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    color: var(--text-high);
+    font: inherit;
+    padding: var(--space-3);
   }
 
   .panel input:focus,
   .panel select:focus {
+    border-color: var(--aqua);
     outline: none;
-    background-color: hsl(206, 6%, 25%);
-    border-color: hsl(206, 46%, 37%);
-    color: hsl(206, 0%, 100%);
-  }
-
-  .panel input {
-    padding: 0 14px;
-    height: 28px;
-    box-sizing: border-box;
-    border-radius: 14px;
   }
 
   .panel select {
-    padding: 0 7px;
-    height: 28px;
-    box-sizing: border-box;
-    border-radius: 7px;
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 18px) 50%,
+      calc(100% - 13px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 32px;
   }
 
   .panel.validate input:not(:focus):invalid {
-    background-color: hsl(0, 35%, 20%);
-    border-color: hsl(0, 35%, 20%);
+    border-color: var(--trend-negative);
   }
 
   .panel input[type="submit"],
   .panel input[type="button"] {
-    background-color: hsl(206, 62%, 13%);
-    border-color: hsl(206, 62%, 13%);
-    border-radius: 7px;
-    height: 36px;
+    background-color: var(--green);
+    color: var(--text-high);
+    cursor: pointer;
+    font-weight: 700;
+    padding: 10px 20px;
   }
 
-  .panel input[type="submit"]:disabled,
-  .panel input[type="button"]:disabled {
-    background-color: hsl(206, 10%, 13%);
-    border-color: hsl(206, 10%, 13%);
-  }
-
-  .panel input[type="submit"]:not(:disabled):focus,
-  .panel input[type="button"]:not(:disabled):focus {
-    border-color: hsl(206, 100%, 33%);
+  .panel input[type="button"] {
+    background-color: transparent;
+    border-color: var(--text-high);
+    color: var(--text-high);
   }
 
   .panel input.danger:not(:disabled) {
-    background-color: hsl(0, 93%, 17%);
-    border-color: hsl(0, 93%, 17%);
+    background-color: var(--red);
+    border-color: transparent;
+    color: var(--text-high);
+  }
+
+  /* Hover, focus and pressed are 8%, 24% and 32% white overlays. */
+  .panel input[type="submit"]:not(:disabled):hover,
+  .panel input[type="button"]:not(:disabled):hover {
+    box-shadow: inset 0 0 0 999px #ffffff14;
+  }
+
+  .panel input[type="submit"]:not(:disabled):focus-visible,
+  .panel input[type="button"]:not(:disabled):focus-visible {
+    box-shadow: inset 0 0 0 999px #ffffff3d;
+  }
+
+  .panel input[type="submit"]:not(:disabled):active,
+  .panel input[type="button"]:not(:disabled):active {
+    box-shadow: inset 0 0 0 999px #ffffff52;
+  }
+
+  .panel :disabled {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
   }
 
   .panel .error {
-    color: hsl(6, 100%, 50%);
-  }
-
-  .panel .error + .error {
-    margin-top: 14px;
+    color: var(--trend-negative);
+    font-weight: 700;
   }
 
   .info {
-    padding: 10px;
-    background: hsla(0, 0%, 100%, 0.03);
-    border-radius: 7px;
-    border: 2px solid hsla(0, 0%, 100%, 0.04);
-  }
-
-  .info > label:not(.span):first-child,
-  .info > .label:first-child {
-    padding-top: 7px;
+    background: var(--surface-input);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
   }
 
   table.info {
+    background: none;
+    border-collapse: collapse;
+    padding: 0;
     width: 100%;
-    padding: 0px;
   }
 
   table.info td {
-    padding: 10px;
+    padding: var(--space-3);
   }
 
-  .code {
-    font-family: monospace;
+  .code,
+  pre {
+    font: 400 12px/16px ui-monospace, Menlo, Consolas, monospace;
   }
 }
