@@ -143,12 +143,14 @@ export function Authenticate({
       <h1>Authenticate</h1>
       <div className="tabs">
         {authorities.map((a) => (
-          <div key={a.id} className={a.id === authorityId ? "active" : ""}>
-            <button type="button" onClick={() => setActiveAuthorityId(a.id)}>
-              {a.name}
-            </button>
-            <div />
-          </div>
+          <button
+            key={a.id}
+            type="button"
+            aria-current={a.id === authorityId || undefined}
+            onClick={() => setActiveAuthorityId(a.id)}
+          >
+            {a.name}
+          </button>
         ))}
       </div>
       {(authority && StrategyComponent && (
