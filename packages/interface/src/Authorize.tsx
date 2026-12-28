@@ -83,7 +83,7 @@ function Scope({ children }: { children: ReactNode }): ReactElement {
         position: "relative",
         margin: "0",
         padding: "0",
-        borderRadius: "7px",
+        borderRadius: "var(--radius-sm)",
         overflow: "hidden",
       }}
     >
@@ -95,14 +95,14 @@ function Scope({ children }: { children: ReactNode }): ReactElement {
           bottom: "0",
           width: "14px",
           background:
-            "linear-gradient(-90deg, rgba(22,23,23,0) 0%, rgba(22,23,23,1) 75%)",
+            "linear-gradient(-90deg, transparent, var(--surface-input) 75%)",
         }}
       />
       <pre
         style={{
           margin: "0",
           overflow: "auto",
-          background: "hsl(180, 2%, 9%)",
+          background: "var(--surface-input)",
           padding: "14px 14px",
         }}
       >
@@ -116,7 +116,7 @@ function Scope({ children }: { children: ReactNode }): ReactElement {
           bottom: "0",
           width: "14px",
           background:
-            "linear-gradient(90deg, rgba(22,23,23,0) 0%, rgba(22,23,23,1) 75%)",
+            "linear-gradient(90deg, transparent, var(--surface-input) 75%)",
         }}
       />
     </div>
@@ -134,7 +134,7 @@ function Checkbox({
   return (
     <div
       style={{
-        background: value ? "hsl(120, 43%, 50%)" : "hsl(0, 43%, 50%)",
+        background: value ? "var(--green)" : "var(--red)",
         borderRadius: "11px",
         boxSizing: "border-box",
         position: "relative",
@@ -774,24 +774,18 @@ export function Authorize({
           <p>Loading...</p>
         ) : (
           <div>
-            <p>
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                clearAuthorization();
+              }}
+              type="button"
+            >
+              Log Out
+            </button>
+            <p style={{ textAlign: "center" }}>
               Welcome
               {user?.name ? ` ${user?.name}` : ""}!
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  clearAuthorization();
-                }}
-                type="button"
-                style={{
-                  background: "hsl(206, 0%, 80%)",
-                  color: "hsl(0, 0%, 9%)",
-                  borderRadius: "14px",
-                  margin: "0 14px",
-                }}
-              >
-                Log Out
-              </button>
             </p>
 
             {grant?.scopes?.length ? (
@@ -824,7 +818,7 @@ export function Authorize({
                                 paddingBottom: "0px",
                                 borderTop:
                                   i > 0
-                                    ? "2px solid hsla(0, 0%, 100%, 0.04)"
+                                    ? "1px solid var(--border-subtle)"
                                     : undefined,
                               }}
                             >
@@ -921,7 +915,7 @@ export function Authorize({
                                 paddingBottom: "0px",
                                 borderTop:
                                   i > 0
-                                    ? "2px solid hsla(0, 0%, 100%, 0.04)"
+                                    ? "1px solid var(--border-subtle)"
                                     : undefined,
                               }}
                             >
@@ -994,14 +988,20 @@ export function Authorize({
           : null}
 
         {isLoading || operating || redirecting ? null : (
-          <div style={{ display: "flex", margin: "14px" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "var(--space-4)",
+              marginTop: "var(--space-4)",
+            }}
+          >
             <input
               onClick={(e) => {
                 e.preventDefault();
                 onGrantAccess();
               }}
-              style={{ flex: "1", marginRight: "14px" }}
-              type="button"
+              style={{ flex: "1" }}
+              type="submit"
               value="Save &amp; Continue"
             />
             <input
@@ -1015,7 +1015,7 @@ export function Authorize({
                 window.location.replace(url.href);
               }}
               className="danger"
-              style={{ flex: "1", marginLeft: "11px" }}
+              style={{ flex: "1" }}
               type="button"
               value="Cancel"
             />
